@@ -23,6 +23,21 @@ if (isset($_GET['succes'])) {
     </script>
     ";
 }
+if (isset($_GET['succes'])) {
+    echo "
+    <script>
+        alert('Team succesvol aangemeld! Voeg nu je spelers toe.');
+    </script>
+    ";
+}
+
+if (isset($_GET['opgeslagen'])) {
+    echo "
+    <script>
+        alert('Speler succesvol aangemeld!');
+    </script>
+    ";
+}
 ?>
 
 <!DOCTYPE html>
