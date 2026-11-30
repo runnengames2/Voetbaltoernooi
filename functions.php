@@ -16,23 +16,18 @@ function toonNavbar() {
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
 
-        <?php if (isset($_SESSION['logged_in'])): ?>
-          <li class="nav-item">
-            <a class="nav-link" href="Kalender.php">Kalender</a>
-          </li>
-        <?php endif; ?>
-        <li class="nav-item">
+          <a class="nav-link" href="Kalender.php">Kalender</a>
           <a class="nav-link" href="Uitslagen.php">Uitslagen</a>
-        </li>
-        <li class="nav-item">
-                <a class="nav-link" href="OverzichtTeams.php">Overzicht teams</a>
-            </li>
+          <a class="nav-link" href="OverzichtTeams.php">Overzicht teams</a>
+
         <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'|| $_SESSION['rol'] === 'aanvoerder' ): ?>
-            <li class="nav-item">
-                <a class="nav-link" href="Aanmelden.php">Aanmelden Team
-                </a>
-            </li>
+                <a class="nav-link" href="Aanmelden.php">Aanmelden Team</a>
          <?php endif; ?>
+
+         <?php if(isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
+                <a class="nav-link" href="plannen.php">Wedstrijden Plannen</a>
+                <a class="nav-link" href="uitslageninvoeren.php">Uitslagen Invoeren</a>
+          <?php endif; ?>
           <a class="nav-link login-knop" href="logout.php">Uitloggen</a>
       </ul>
     </div>
