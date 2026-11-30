@@ -25,6 +25,23 @@ session_start();
 toonNavbar();
 ?>
 
+<form method="post" action="Team_opslaan.php">
+
+    <div class="mb-3">
+        <label>Teamnaam</label>
+        <input type="text" name="naam" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Club</label>
+        <input type="text" name="club" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Team aanmaken
+    </button>
+
+</form>
 
 <?php
 toonFooter();
