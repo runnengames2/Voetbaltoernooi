@@ -1,9 +1,118 @@
 <?php
-if(session_start() === PHP_SESSION_NONE){
-session_start();
+if(session_status() === PHP_SESSION_NONE){
+    session_start();
 }
 
- include 'functions.php';?>
+include 'functions.php';
+require_once 'db.php';
+
+$pdo = getDbConnection();
+
+$stmt = $pdo->query("
+    SELECT *
+    FROM Toernooi
+    ORDER BY naam
+");
+
+$toernooien = $stmt->fetchAll();
+
+$idToernooi = $_GET['toernooi'] ?? null;
+
+if (!$idToernooi && !empty($toernooien)) {
+    $idToernooi = $toernooien[0]['idToernooi'];
+}
+
+
+$teams = [];
+
+if ($idToernooi) {
+
+    $stmt = $pdo->prepare("
+        SELECT
+            t.idTeams,
+            t.naam
+        FROM Teams t
+
+        INNER JOIN toernooi_teams tt
+            ON tt.team_id = t.idTeams
+
+        WHERE tt.toernooi_id = ?
+    ");
+
+    $stmt->execute([$idToernooi]);
+
+    $teams = $stmt->fetchAll();
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if (
+    $_POST['thuisteam'] == $_POST['uitteam']
+) {
+    die("Een team kan niet tegen zichzelf spelen.");
+}
+    $stmt = $pdo->prepare("
+        INSERT INTO Wedstrijden
+        (
+            toernooi_id,
+            team_thuis,
+            team_uit,
+            score_thuis,
+            score_uit,
+            datum
+        )
+        VALUES
+        (
+            ?, ?, ?, 0, 0, ?
+        )
+    ");
+
+    $stmt->execute([
+        $_POST['toernooi'],
+        $_POST['thuisteam'],
+        $_POST['uitteam'],
+        $_POST['datum']
+    ]);
+
+    header("Location: plannen.php?toernooi=".$_POST['toernooi']);
+    exit();
+}
+
+
+
+$wedstrijden = [];
+
+if ($idToernooi) {
+
+   $stmt = $pdo->prepare("
+    SELECT
+
+        w.*,
+
+        thuis.naam AS thuisteam,
+        uit.naam AS uitteam
+
+    FROM Wedstrijden w
+
+    INNER JOIN Teams thuis
+        ON thuis.idTeams = w.team_thuis
+
+    INNER JOIN Teams uit
+        ON uit.idTeams = w.team_uit
+
+    WHERE w.toernooi_id = ?
+
+    ORDER BY w.datum
+");
+
+    $stmt->execute([$idToernooi]);
+
+    $wedstrijden = $stmt->fetchAll();
+}
+
+
+?>
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +133,152 @@ session_start();
 <?php
 toonNavbar();
 ?>
+<div class="container mt-5">
 
+    <h1 class="text-success mb-4">
+        Wedstrijdplanning
+    </h1>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card p-3">
+
+                <h4>Toernooi</h4>
+
+                <form method="GET">
+
+                    <select
+                        name="toernooi"
+                        class="form-select"
+                        onchange="this.form.submit()">
+
+                        <?php foreach($toernooien as $toernooi): ?>
+
+                            <option
+                                value="<?= $toernooi['idToernooi'] ?>"
+                                <?= $idToernooi == $toernooi['idToernooi'] ? 'selected' : '' ?>>
+
+                                <?= $toernooi['naam'] ?>
+
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-8">
+
+            <div class="card p-3">
+
+                <h4>Nieuwe wedstrijd</h4>
+
+                <form method="POST">
+
+                    <input type="hidden"
+                           name="toernooi"
+                           value="<?= $idToernooi ?>">
+
+                    <div class="row">
+
+                        <div class="col">
+                            <select name="thuisteam" class="form-select" required>
+
+                                <?php foreach($teams as $team): ?>
+
+                                    <option value="<?= $team['idTeams'] ?>">
+                                       <?= $team['naam'] ?>
+                                    </option>
+
+                                <?php endforeach; ?>
+
+                            </select>
+                        </div>
+
+                        <div class="col-auto d-flex align-items-center">
+                            VS
+                        </div>
+
+                        <div class="col">
+
+                            <select name="uitteam" class="form-select" required>
+
+                                <?php foreach($teams as $team): ?>
+
+                                    <option value="<?= $team['idTeams'] ?>">
+                                        <?= $team['naam'] ?>
+                                    </option>
+
+                                <?php endforeach; ?>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <input
+                        type="date"
+                        name="datum"
+                        class="form-control mt-3"
+                        required>
+
+                    <button class="btn btn-success mt-3">
+                        Opslaan
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card mt-4 p-3">
+
+        <h4>Wedstrijden</h4>
+
+        <table class="table">
+
+            <tr>
+                <th>Thuis</th>
+                <th>Uit</th>
+                <th>Datum</th>
+            </tr>
+
+            <?php foreach($wedstrijden as $wedstrijd): ?>
+
+                <tr>
+
+                    <td>
+                        <?= $wedstrijd['thuisteam'] ?>
+                    </td>
+
+                    <td>
+                        <?= $wedstrijd['uitteam'] ?>
+                    </td>
+
+                    <td>
+                        <?= $wedstrijd['datum'] ?>
+                    </td>
+
+                </tr>
+
+            <?php endforeach; ?>
+
+        </table>
+
+    </div>
+
+</div>
 
 <?php
 toonFooter();
