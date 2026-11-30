@@ -220,3 +220,20 @@ html, body {
 .rol-kaart span {
     font-weight: 600;
 }
+.wedstrijd-card{
+    padding:20px;
+    border:1px solid #e9ecef;
+    border-radius:15px;
+    background:#fff;
+    transition:0.2s;
+}
+
+.wedstrijd-card:hover{
+    background:#f8f9fa;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#198754;
+    box-shadow:0 0 0 .2rem rgba(25,135,84,.25);
+}
