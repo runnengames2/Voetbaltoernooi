@@ -22,6 +22,8 @@ function toonNavbar() {
 
         <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'|| $_SESSION['rol'] === 'aanvoerder' ): ?>
                 <a class="nav-link" href="Aanmelden.php">Aanmelden Team</a>
+                <a class="nav-link" href="Spelers_toevoegen.php">Spelers toevoegen</a>
+            </div>
          <?php endif; ?>
 
          <?php if(isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>

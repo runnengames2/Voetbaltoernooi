@@ -141,3 +141,40 @@ html, body {
     width: 100%;
     max-width: 480px;
 }
+
+.toernooi-cards {
+    margin: 60px auto;
+}
+
+.toernooi-cards .card {
+    border: none !important;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.toernooi-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+    font-size: 4rem;
+    min-width: 70px;
+}
+
+.toernooi-cards h4 {
+    color: #198754;
+    margin-bottom: 10px;
+}
+
+.toernooi-cards p {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+.toernooi-cards .card-body {
+    padding: 2rem;
+}
