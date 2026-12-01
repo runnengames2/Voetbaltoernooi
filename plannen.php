@@ -25,6 +25,21 @@ if (!$idToernooi && !empty($toernooien)) {
 
 $teams = [];
 
+if (isset($_POST['maak_toernooi'])) {
+
+    $stmt = $pdo->prepare("
+        INSERT INTO Toernooi (naam)
+        VALUES (?)
+    ");
+
+    $stmt->execute([
+        $_POST['naam_toernooi']
+    ]);
+
+    header("Location: plannen.php");
+    exit();
+}
+
 if ($idToernooi) {
 
     $stmt = $pdo->prepare("
@@ -146,6 +161,15 @@ toonNavbar();
             <div class="card p-3">
 
                 <h4>Toernooi</h4>
+
+                <button
+                    class="btn btn-success mt-3"
+                    data-bs-toggle="modal"
+                    data-bs-target="#toernooiModal">
+                    Toernooi aanmaken
+                </button>
+
+                <p></p>
 
                 <form method="GET">
 
@@ -278,6 +302,53 @@ toonNavbar();
 
     </div>
 
+</div>
+
+<div class="modal fade" id="toernooiModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form method="POST">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Nieuw toernooi
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <input
+                        type="text"
+                        name="naam_toernooi"
+                        class="form-control"
+                        placeholder="Naam van het toernooi"
+                        required>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Sluiten
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="maak_toernooi"
+                        class="btn btn-success">
+                        Opslaan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
 </div>
 
 <?php
