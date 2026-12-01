@@ -40,6 +40,32 @@ if (isset($_POST['maak_toernooi'])) {
     exit();
 }
 
+if (isset($_POST['verwijder_toernooi'])) {
+
+    $id = $_POST['toernooi_id'];
+
+    $stmt = $pdo->prepare("
+        DELETE FROM toernooi_teams
+        WHERE toernooi_id = ?
+    ");
+    $stmt->execute([$id]);
+
+    $stmt = $pdo->prepare("
+        DELETE FROM Wedstrijden
+        WHERE toernooi_id = ?
+    ");
+    $stmt->execute([$id]);
+
+    $stmt = $pdo->prepare("
+        DELETE FROM Toernooi
+        WHERE idToernooi = ?
+    ");
+    $stmt->execute([$id]);
+
+    header("Location: plannen.php");
+    exit();
+}
+
 if ($idToernooi) {
 
     $stmt = $pdo->prepare("
@@ -167,6 +193,13 @@ toonNavbar();
                     data-bs-toggle="modal"
                     data-bs-target="#toernooiModal">
                     Toernooi aanmaken
+                </button>
+
+                <button
+                    class="btn btn-danger mt-3"
+                    data-bs-toggle="modal"
+                    data-bs-target="#verwijderModal">
+                    Toernooi verwijderen
                 </button>
 
                 <p></p>
@@ -341,6 +374,55 @@ toonNavbar();
                         name="maak_toernooi"
                         class="btn btn-success">
                         Opslaan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="verwijderModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form method="POST">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Toernooi verwijderen
+                    </h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <p>
+                        Weet je zeker dat je dit toernooi wilt verwijderen?
+                    </p>
+
+                    <input
+                        type="hidden"
+                        name="toernooi_id"
+                        value="<?= $idToernooi ?>">
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                        Annuleren
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="verwijder_toernooi"
+                        class="btn btn-danger">
+                        Verwijderen
                     </button>
 
                 </div>
