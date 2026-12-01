@@ -174,7 +174,7 @@ if ($idToernooi) {
 <?php
 toonNavbar();
 ?>
-<div class="container-xl mt-5">
+<div class="container mt-5">
 
     <h1 class="text-success mb-4">
         Wedstrijdplanning
