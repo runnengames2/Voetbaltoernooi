@@ -174,17 +174,18 @@ if ($idToernooi) {
 <?php
 toonNavbar();
 ?>
-<div class="container mt-5">
+<div class="container-xl mt-5">
 
     <h1 class="text-success mb-4">
         Wedstrijdplanning
     </h1>
 
-    <div class="row">
+        <div class="row">
 
-        <div class="col-md-4">
+            <div class="col-md-5">
 
-            <div class="card p-3">
+                <div class="card p-3">
+
 
                 <h4>Toernooi</h4>
 
@@ -231,9 +232,10 @@ toonNavbar();
 
         </div>
 
-        <div class="col-md-8">
+    <div class="col-md-7">
 
-            <div class="card p-3">
+        <div class="card p-3">
+
 
                 <h4>Nieuwe wedstrijd</h4>
 
@@ -298,7 +300,7 @@ toonNavbar();
         </div>
 
     </div>
-
+<div class="row align-items-stretch">
     <div class="card mt-4 p-3">
 
         <h4>Wedstrijden</h4>
@@ -332,9 +334,8 @@ toonNavbar();
             <?php endforeach; ?>
 
         </table>
-
-    </div>
-
+        </div>
+    </div>       
 </div>
 
 <div class="modal fade" id="toernooiModal">
