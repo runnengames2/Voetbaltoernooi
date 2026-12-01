@@ -5,15 +5,26 @@ $con = getDbConnection();
 
 $naam = $_POST['naam'];
 $club = $_POST['club'];
+$toernooi_id = $_POST['idToernooi'];
 
+/* Team opslaan */
 $stmt = $con->prepare("
-    INSERT INTO teams (naam, club)
+    INSERT INTO teams (Naam, Club)
     VALUES (?, ?)
 ");
 
 $stmt->execute([$naam, $club]);
 
+/* Nieuwe team-id ophalen */
 $team_id = $con->lastInsertId();
 
-header("Location: spelers_toevoegen.php?team_id=$team_id&succes=1");
+/* Koppeling aan toernooi opslaan */
+$stmt = $con->prepare("
+    INSERT INTO toernooi_teams (team_id, toernooi_id)
+    VALUES (?, ?)
+");
+
+$stmt->execute([$team_id, $toernooi_id]);
+
+header("Location: Spelers_toevoegen.php?team_id=".$team_id);
 exit;

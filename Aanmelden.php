@@ -1,9 +1,17 @@
 <?php
-if(session_start() === PHP_SESSION_NONE){
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
- include 'functions.php';?>
+include 'functions.php';
+include 'db.php';
+
+$con = getDbConnection();
+
+$stmt = $con->prepare("SELECT idToernooi, naam FROM toernooi ORDER BY naam");
+$stmt->execute();
+$toernooien = $stmt->fetchAll();
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -26,6 +34,20 @@ toonNavbar();
 ?>
 
 <form method="post" action="Team_opslaan.php">
+
+    <div class="mb-3">
+        <label class="form-label">Kies een toernooi</label>
+
+        <select name="idToernooi" class="form-select" required>
+            <option value="">Selecteer een toernooi</option>
+
+            <?php foreach ($toernooien as $toernooi): ?>
+                <option value="<?= $toernooi['idToernooi']; ?>">
+                    <?= htmlspecialchars($toernooi['naam']); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </div>
 
     <div class="mb-3">
         <label>Teamnaam</label>
