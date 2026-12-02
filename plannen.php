@@ -325,10 +325,7 @@ toonNavbar();
                         <?= $wedstrijd['uitteam'] ?>
                     </td>
 
-                    <td>
-                        <?= $wedstrijd['datum'] ?>
-                    </td>
-
+                    <td><?= date('d-m-Y', strtotime($wedstrijd['datum'])) ?></td>
                 </tr>
 
             <?php endforeach; ?>
