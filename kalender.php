@@ -8,8 +8,23 @@ include_once 'db.php';
 
 $con = getDbConnection();
 
-$sql = "SELECT * FROM wedstrijden ORDER BY datum ASC";
-$stmt = $con->query($sql);
+$stmt = $con->prepare("
+    SELECT
+        w.datum,
+        thuis.Naam AS thuisteam,
+        uit.Naam AS uitteam
+    FROM wedstrijden w
+    INNER JOIN teams thuis
+        ON w.team_thuis = thuis.idTeams
+    INNER JOIN teams uit
+        ON w.team_uit = uit.idTeams
+    ORDER BY w.datum ASC
+");
+
+$stmt->execute();
+
+$wedstrijden = $stmt->fetchAll();
+
 
 ?>
 
@@ -30,7 +45,43 @@ $stmt = $con->query($sql);
 
 <?php toonNavbar(); ?>
 
+<div class="row align-items-stretch">
+    <div class="card mt-4 p-3">
 
+        <h4>Wedstrijden</h4>
+
+        <table class="table">
+
+            <tr>
+                <th>Thuis</th>
+                <th>Uit</th>
+                <th>Datum</th>
+            </tr>
+
+            <?php foreach($wedstrijden as $wedstrijd): ?>
+
+                <tr>
+
+                    <td>
+                        <?= $wedstrijd['thuisteam'] ?>
+                    </td>
+
+                    <td>
+                        <?= $wedstrijd['uitteam'] ?>
+                    </td>
+
+                    <td>
+                        <?= $wedstrijd['datum'] ?>
+                    </td>
+
+                </tr>
+
+            <?php endforeach; ?>
+
+        </table>
+        </div>
+    </div>       
+</div>
 
 <?php toonFooter(); ?>
 
