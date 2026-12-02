@@ -182,9 +182,9 @@ toonNavbar();
 
         <div class="row">
 
-            <div class="col-md-5">
+            <div class="col-md-6">
 
-                <div class="card p-3">
+                <div class="card p-3 mx-auto text-center">
 
 
                 <h4>Toernooi</h4>
@@ -232,9 +232,9 @@ toonNavbar();
 
         </div>
 
-    <div class="col-md-7">
+    <div class="col-md-6">
 
-        <div class="card p-3">
+        <div class="card p-3 mx-auto text-center">
 
 
                 <h4>Nieuwe wedstrijd</h4>
