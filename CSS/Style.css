@@ -23,6 +23,16 @@ html, body {
     margin: 0;
 }
 
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.voetbal-footer {
+    margin-top: auto;
+}
+
 .voetbal-navbar {
     background-color: #123d25;
     padding: 12px 25px;
