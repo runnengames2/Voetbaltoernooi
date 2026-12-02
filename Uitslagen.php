@@ -5,6 +5,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+if (empty($_SESSION['logged_in'])) {
+    header('Location: inloggen.php');
+    exit;
+}
+
 // Functions en databaseverbinding laden
 require_once 'functions.php';
 require_once 'db.php';

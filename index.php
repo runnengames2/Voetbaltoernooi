@@ -1,11 +1,11 @@
 <?php
-if(session_start() === PHP_SESSION_NONE){
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
-if (!isset($_SESSION['logged_in'])) {
-    header("Location: inloggen.php");
-    exit();
+if (empty($_SESSION['logged_in'])) {
+    header('Location: inloggen.php');
+    exit;
 }
 
  include 'functions.php';?>

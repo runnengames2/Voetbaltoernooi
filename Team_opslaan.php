@@ -1,4 +1,16 @@
 <?php
+session_start();
+
+if (empty($_SESSION['logged_in'])) {
+    header('Location: inloggen.php');
+    exit;
+}
+
+if (!in_array($_SESSION['rol'] ?? '', ['admin', 'aanvoerder'], true)) {
+    header('Location: index.php');
+    exit;
+}
+
 include 'db.php';
 
 $con = getDbConnection();

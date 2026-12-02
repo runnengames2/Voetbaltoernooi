@@ -3,6 +3,16 @@ if(session_status() === PHP_SESSION_NONE){
     session_start();
 }
 
+if (empty($_SESSION['logged_in'])) {
+    header('Location: inloggen.php');
+    exit;
+}
+
+if (($_SESSION['rol'] ?? '') !== 'admin') {
+    header('Location: index.php');
+    exit;
+}
+
 include 'functions.php';
 require_once 'db.php';
 

@@ -26,6 +26,13 @@ session_start();
             </div>
             <div class="mt-4">
                 <form action="check.php" method="post">
+                   <?php if (isset($_SESSION['login_error'])): ?>
+                       <div class="alert alert-danger" role="alert">
+                           <i class="bi bi-exclamation-circle-fill me-2" aria-hidden="true"></i>
+                           <?= htmlspecialchars($_SESSION['login_error']) ?>
+                       </div>
+                       <?php unset($_SESSION['login_error']); ?>
+                   <?php endif; ?>
                     <div class="mb-4">
                         <img src="IMG/Gouden_Voetbaltoernooi_Badge-removebg-preview.png" alt="Logo" class="img-fluid mx-auto d-block" style="max-width: 150px;">
                         <input type="text" class="form-control" id="gebruikersnaam" name="gebruikersnaam" placeholder="Gebruikersnaam" required>

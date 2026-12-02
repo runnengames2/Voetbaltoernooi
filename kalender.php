@@ -3,6 +3,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+if (empty($_SESSION['logged_in'])) {
+    header('Location: inloggen.php');
+    exit;
+}
+
 include_once 'functions.php';
 include_once 'db.php';
 

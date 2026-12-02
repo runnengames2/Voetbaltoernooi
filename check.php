@@ -24,5 +24,7 @@ if ($user && password_verify($password, $user['wachtwoord'])) {
     header("Location: index.php");
     exit;
 } else {
-    echo "Email or password is incorrect.";
+    $_SESSION['login_error'] = 'Gebruikersnaam of wachtwoord is onjuist.';
+    header("Location: inloggen.php");
+    exit;
 }
