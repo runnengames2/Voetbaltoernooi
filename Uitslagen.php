@@ -84,7 +84,7 @@ $uitslagen = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                             <td><?= htmlspecialchars($wedstrijd['score_uit']) ?></td>
 
-                            <td><?= htmlspecialchars($wedstrijd['datum']) ?></td>
+                            <td><?= date('d-m-Y', strtotime($wedstrijd['datum'])) ?></td>
                         </tr>
 
                     <?php endforeach; ?>
