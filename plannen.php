@@ -9,7 +9,7 @@ require_once 'db.php';
 $pdo = getDbConnection();
 
 $stmt = $pdo->query("
-    SELECT *
+    SELECT idToernooi, naam
     FROM Toernooi
     ORDER BY naam
 ");
