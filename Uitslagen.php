@@ -18,7 +18,23 @@ require_once 'db.php';
 $pdo = getDbConnection();
 
 // Uitslagen ophalen uit de tabel wedstrijden
-$sql = "SELECT * FROM wedstrijden ORDER BY datum DESC";
+$sql = "
+SELECT
+    w.*,
+    thuis.naam AS thuis_team_naam,
+    uit.naam AS uit_team_naam,
+    thuis.club AS thuis_club,
+    uit.club AS uit_club,
+    t.naam AS toernooi_naam
+FROM wedstrijden w
+LEFT JOIN teams thuis ON w.team_thuis = thuis.idTeams
+LEFT JOIN teams uit ON w.team_uit = uit.idTeams
+LEFT JOIN toernooi t ON w.toernooi_id = t.idToernooi
+WHERE w.score_thuis IS NOT NULL
+  AND w.score_uit IS NOT NULL
+ORDER BY w.datum DESC
+";
+
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 
@@ -81,9 +97,9 @@ $uitslagen = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                             <td><?= htmlspecialchars($wedstrijd['toernooi_naam']) ?></td>
 
-                            <td><?= htmlspecialchars($wedstrijd['team_thuis']) ?></td>
+                            <td><?= htmlspecialchars($wedstrijd['thuis_team_naam']) ?></td>
 
-                            <td><?= htmlspecialchars($wedstrijd['team_uit']) ?></td>
+                            <td><?= htmlspecialchars($wedstrijd['uit_team_naam']) ?></td>
 
                             <td><?= htmlspecialchars($wedstrijd['score_thuis']) ?></td>
 
