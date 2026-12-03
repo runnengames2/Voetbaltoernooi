@@ -23,8 +23,11 @@ $stmt = $con->prepare("
         ON w.team_thuis = thuis.idTeams
     INNER JOIN teams uit
         ON w.team_uit = uit.idTeams
+    WHERE w.score_thuis IS NULL
+      AND w.score_uit IS NULL
     ORDER BY w.datum ASC
 ");
+
 
 $stmt->execute();
 
